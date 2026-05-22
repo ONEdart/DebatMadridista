@@ -1,0 +1,538 @@
+/*
+  ===================================================================
+   DebatMadridista Dark/Light Theme CSS (Twitter DM Inspired)
+   File: styles/main.css
+   Author: ChatGPT Assistant
+   Description: Versi diperpanjang dengan effects, tema ganda,
+                animasi lanjutan, utility classes, dan custom states.
+  ===================================================================
+*/
+
+/* ==========================================================================
+   0. Table of Contents
+   --------------------------------------------------------------------------
+   1. CSS Variables & Theming
+   2. Global Reset & Base Styles
+   3. Typography & Utility Classes
+   4. Layout Containers
+   5. Header & Navigation Controls
+   6. Chat Controls & Voice/Clear Buttons
+   7. Chat Window & Message Components
+   8. Message Reactions & Status Indicators
+   9. Input Form Styles
+  10. Scoreboard & Fan Emotion Panel
+  11. Scrollbars & Custom Scroll Behavior
+  12. Animations & Transitions
+  13. Responsive Media Queries
+  14. Accessibility Helpers
+  15. Themes (Dark & Light Toggle)
+  16. Custom States & Edge Cases
+  17. Print Styles
+  18. Keyframe Extras
+  19. Advanced Layout & Grid Helpers
+  20. Debug & Development Helpers
+   ========================================================================== */
+
+/* 1. CSS Variables & Theming ------------------------------------------------ */
+:root {
+  /* Color Palette */
+  --color-bg: #15202b;
+  --color-surface: #192734;
+  --color-fg: #e1e8ed;
+  --color-muted: #8899a6;
+  --color-accent: #1da1f2;
+  --color-accent-light: rgba(29,161,242,0.1);
+  --color-border: #22303c;
+  --color-error: #f4212e;
+  --color-success: #28a745;
+  --color-warning: #ffad1f;
+  --color-highlight: #fffa65;
+  --color-light-bg: #f5f8fa;
+  --color-light-surface: #ffffff;
+  --color-light-fg: #14171a;
+
+  /* Spacing Scale */
+  --space-xxs: 0.125rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
+
+  /* Border Radius */
+  --radius-pill: 9999px;
+  --radius-md: 12px;
+  --radius-sm: 6px;
+  --radius-xs: 3px;
+
+  /* Typography */
+  --font-body: 'Montserrat', sans-serif;
+  --font-heading: 'Source Sans Pro', sans-serif;
+  --font-code: 'Courier New', monospace;
+  --font-size-base: 1rem;
+  --line-height-base: 1.6;
+
+  /* Shadows */
+  --shadow-light: 0 1px 3px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  --shadow-deep: 0 8px 24px rgba(0,0,0,0.2);
+  --shadow-inner: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Theme modifier classes */
+body.light-mode {
+  --color-bg: var(--color-light-bg);
+  --color-surface: var(--color-light-surface);
+  --color-fg: var(--color-light-fg);
+  --color-muted: #657786;
+  --color-border: #e1e8ed;
+}
+
+/* 2. Global Reset & Base Styles --------------------------------------------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+img, video, canvas { max-width: 100%; height: auto; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+ul, ol { list-style: none; }
+
+/* 3. Typography & Utility Classes -------------------------------------------- */
+.h1 { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; }
+.h2 { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; }
+.h3 { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 600; }
+.p { margin-bottom: var(--space-md); }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-left { text-align: left; }
+.text-muted { color: var(--color-muted); }
+.font-code { font-family: var(--font-code); background: var(--color-surface); padding: var(--space-xs); border-radius: var(--radius-xs); }
+.hidden { display: none !important; }
+.flex { display: flex !important; }
+.inline-flex { display: inline-flex !important; }
+.grid { display: grid !important; }
+.justify-center { justify-content: center !important; }
+.items-center { align-items: center !important; }
+.self-center { align-self: center !important; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-auto { margin-top: auto; margin-bottom: auto; }
+.overflow-auto { overflow: auto !important; }
+.overflow-hidden { overflow: hidden !important; }
+.w-full { width: 100% !important; }
+.h-full { height: 100% !important; }
+.rounded { border-radius: var(--radius-md) !important; }
+.shadow { box-shadow: var(--shadow-light) !important; }
+
+/* 4. Layout Containers ------------------------------------------------------- */
+.site-header,
+.chat-controls,
+.chat-form,
+.scoreboard,
+.footer {
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+}
+main.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: var(--space-lg) auto;
+  overflow: hidden;
+}
+
+.site-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column; /* Stack heading and nav vertically */
+  align-items: center;     /* Center items horizontally */
+  justify-content: center; /* Center items vertically */
+  box-shadow: var(--shadow-inner);
+  position: sticky; top: 0; z-index: 10;
+  text-align: center;
+}
+
+.site-header h1 {
+  font-size: 1.75rem;
+  color: var(--color-accent);
+  letter-spacing: 1px;
+  margin-bottom: var(--space-sm); /* Add spacing between title and nav */
+    will-change: opacity;
+  /* Durasi dan easing yang enak */
+  transition: opacity 0.8s ease-in-out;
+  opacity: 1; /* inisialisasi */
+    cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-lg);
+  justify-content: center;
+}
+
+.nav-links a {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  transition: background .2s;
+}
+
+.nav-links a:hover {
+  background: var(--color-accent-light);
+}
+
+
+/* 15. Themes (Dark & Light Toggle) ------------------------------------------ */
+.theme-toggle {
+  font-size: 1.25rem;
+  color: var(--color-fg);
+  padding: var(--space-xs);
+  border-radius: var(--radius-pill);
+  transition: background-color .2s, transform .2s;
+}
+.theme-toggle:hover {
+  background-color: var(--color-accent-light);
+  transform: rotate(20deg);
+}
+.theme-toggle:active {
+  transform: rotate(0deg) scale(0.9);
+}
+
+/* 6. Chat Controls (Voice & Clear) ------------------------------------------ */
+.chat-controls {
+  display: flex;
+  gap: var(--space-sm);
+  padding: 0 var(--space-lg);
+}
+.chat-controls button {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: var(--space-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color .2s, border-color .2s, transform .1s;
+}
+.chat-controls button:hover {
+  background-color: var(--color-accent-light);
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+.chat-controls button:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* 7. Chat Window & Message Components --------------------------------------- */
+.chat-window {
+  flex: 1;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  scroll-behavior: smooth;
+}
+.message {
+  max-width: 75%;
+  position: relative;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-light);
+  animation: slideUp .2s ease-out;
+  transition: background .2s, transform .2s;
+}
+.message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--color-accent), #0d8ddb);
+  color: #fff;
+}
+.message.fan {
+  align-self: flex-start;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-fg);
+}
+.message.system {
+  align-self: center;
+  background: var(--color-muted);
+  color: var(--color-bg);
+  font-size: 0.9rem;
+  padding: var(--space-xs) var(--space-sm);
+}
+.message:hover {
+  transform: translateY(-1px);
+}
+.message .sender {
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+.message .text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.message .timestamp {
+  position: absolute;
+  bottom: var(--space-xxs);
+  right: var(--space-xs);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+/* 8. Message Reactions & Status Indicators ---------------------------------- */
+.message .reactions {
+  display: flex;
+  gap: var(--space-xxs);
+  margin-top: var(--space-xs);
+}
+.message .reactions span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  padding: var(--space-xxs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-light);
+  font-size: 0.75rem;
+}
+.message .status {
+  position: absolute;
+  top: var(--space-xxs);
+  right: var(--space-xs);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+/* 9. Input Form Styles ------------------------------------------------------ */
+.chat-form {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-md) var(--space-lg);
+}
+.chat-form input[type="text"],
+.chat-form textarea {
+  flex: 1;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  transition: border-color .2s, box-shadow .2s;
+}
+.chat-form input:focus,
+.chat-form textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-light);
+  outline: none;
+}
+/* pastikan ini ada di styles/main.css */
+.chat-form button.send {
+  /* hapus teks default */
+  font-size: 0;
+  padding: var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-accent), #0d8ddb);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s, transform .1s;
+}
+
+.chat-form button.send:hover {
+  background: linear-gradient(135deg, #0d8ddb, var(--color-accent));
+  transform: translateY(-1px);
+}
+
+/* styling SVG */
+.chat-form button.send svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: #fff;            /* icon putih */
+  /* jika ingin ikuti currentColor, bisa: fill: currentColor; color: #fff; */
+}
+
+/* aktif/disabled state */
+.chat-form button.send:disabled {
+  opacity: 0.5; cursor: not-allowed;
+  background: var(--color-muted);
+}
+
+
+/* 10. Scoreboard & Fan Emotion Panel ---------------------------------------- */
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  margin: var(--space-sm) auto;
+}
+.scoreboard div { display: flex; flex-direction: column; }
+.scoreboard div span { font-size: 1.25rem; margin-top: var(--space-xxs); }
+#fan-emotion { font-size: 2rem; animation: pulse 1.5s infinite; }
+
+/* 11. Scrollbars & Custom Scroll Behavior ----------------------------------- */
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: var(--color-muted) var(--color-surface); }
+/* WebKit */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-surface); border-radius: var(--radius-sm); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-muted), var(--color-accent));
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+/* 12. Animations & Transitions --------------------------------------------- */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+.fade-in { animation: fadeIn .3s ease-in-out; }
+.transition-fast { transition: all .15s ease-in-out; }
+
+/* 18. Keyframe Extras -------------------------------------------------------- */
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+@keyframes rotate360 {
+  from { transform: rotate(0deg); } to { transform: rotate(360deg); }
+}
+
+/* 13. Responsive Media Queries – Extended ---------------------------------- */
+
+/* Large tablets / small desktops */
+@media (max-width: 1024px) {
+  main.chat-container {
+    margin: var(--space-md);
+    gap: var(--space-sm);
+  }
+  .site-header, .chat-controls, .chat-form, .scoreboard {
+    max-width: 100%;
+    padding: var(--space-md);
+  }
+  .scoreboard {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-xs);
+  }
+  .scoreboard div {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .message { max-width: 90%; }
+  .nav-links { display: none; }           /* hide desktop nav */
+  .theme-toggle { margin-left: auto; }    /* push toggle right */
+  /* optionally you could show a hamburger toggle here */
+  .scoreboard { font-size: 0.9rem; }
+}
+
+/* Small phones */
+@media (max-width: 576px) {
+  html, body {
+    font-size: 0.9rem;
+  }
+  .site-header h1 { font-size: 1.25rem; }
+  .chat-controls button, .theme-toggle {
+    font-size: 0.9rem;
+    padding: var(--space-xxs);
+  }
+  .chat-form input, .chat-form textarea {
+    padding: var(--space-xxs) var(--space-xs);
+  }
+  .chat-form button.send {
+    padding: var(--space-xxs) var(--space-xs);
+    font-size: 0.8rem;
+  }
+  .scoreboard {
+    padding: var(--space-xs);
+  }
+  .scoreboard div span {
+    font-size: 1rem;
+  }
+  #fan-emotion { font-size: 1.5rem; }
+}
+
+/* Ultra-small (wearables, etc.) */
+@media (max-width: 360px) {
+  .message {
+    border-radius: var(--radius-sm);
+    padding: var(--space-xxs) var(--space-xs);
+  }
+  .message .text { font-size: 0.85rem; }
+  .site-header, .chat-form, .chat-controls {
+    padding: var(--space-xxs);
+  }
+}
+
+/* 14. Accessibility Helpers ------------------------------------------------- */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}
+:focus { outline: 2px dashed var(--color-accent); outline-offset: 2px; }
+
+/* 16. Custom States & Edge Cases -------------------------------------------- */
+.error { color: var(--color-error) !important; }
+.success { color: var(--color-success) !important; }
+.warning { color: var(--color-warning) !important; }
+.disabled, button:disabled, input:disabled {
+  opacity: 0.5; cursor: not-allowed;
+}
+
+/* 17. Print Styles ----------------------------------------------------------- */
+@media print {
+  body { background: #fff; color: #000; }
+  .site-header, .chat-controls, .chat-form, .scoreboard { display: none; }
+  .chat-window, .message { border: none; box-shadow: none; }
+}
+
+/* 19. Advanced Layout & Grid Helpers ---------------------------------------- */
+.grid-cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+.grid-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.auto-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg); }
+
+/* 20. Debug & Development Helpers ------------------------------------------- */
+.debug-grid * { outline: 1px dashed rgba(255,0,0,0.5); }
+.debug-layer * { background: rgba(0,255,0,0.1); }
+
+/* EOF - End of extended main.css */

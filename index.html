@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DebatMadridista</title>
+  
+  <!-- Google Font: Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Overlay untuk efek transisi atau loading -->
+  <div class="overlay" aria-hidden="true"></div>
+
+<header class="site-header" role="banner">
+  <h1>
+    <a href="https://x.com/danielumar_" target="_blank" rel="noopener">
+      Debat Madridista
+    </a>
+  </h1>
+</header>
+
+
+  <!-- Kontainer Utama -->
+  <main class="chat-container" role="main">
+    <!-- Navigasi/Kontrol Chat -->
+    <nav class="chat-controls" aria-label="Kontrol debat">
+    </nav>
+
+    <!-- Jendela Chat -->
+    <section
+      id="chat-window"
+      class="chat-window"
+      role="log"
+      aria-live="polite"
+      aria-relevant="additions"
+      aria-label="Riwayat debat"
+    >
+      <!-- Pesan akan dimasukkan di sini secara dinamis -->
+    </section>
+
+    <!-- Formulir Input Argumen -->
+    <form id="chat-form" class="chat-form" aria-label="Formulir untuk mengirim argumen">
+      <label for="user-input" class="visually-hidden">Argumen</label>
+      <input
+        type="text"
+        id="user-input"
+        name="user-input"
+        placeholder="Ketik argumenmu..."
+        autocomplete="off"
+        required
+        aria-required="true"
+      />
+<!-- di dalam .chat-form -->
+<button type="submit" class="send" aria-label="Kirim">
+  <!-- inline SVG Paper Plane -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+  </svg>
+</button>
+
+    </form>
+  </main>
+
+  <!-- Template untuk Pesan -->
+  <template id="message-template">
+    <div class="message">
+      <span class="sender" aria-label="Pengirim pesan"></span>
+      <p class="text"></p>
+      <time class="timestamp" aria-label="Waktu pengiriman pesan"></time>
+    </div>
+  </template>
+
+  <!-- Sidebar: Skor dan Status Fan -->
+  <aside class="scoreboard" role="complementary" aria-label="Skor dan status emosi fan">
+    <div>
+      <strong>Skor Kamu:</strong>
+      <span id="user-score" aria-live="polite">0</span>
+    </div>
+    <div>
+      <strong>Emosi Fan:</strong>
+      <span id="fan-emotion" aria-label="Ekspresi fan saat ini">😐</span>
+    </div>
+  </aside>
+
+  <!-- Script Utama -->
+  <script src="./scripts/debate.js"></script>
+</body>
+</html>
